@@ -14,7 +14,7 @@ obs=[0.0]*n_obs #para medidas
 
 datos=s_datos() 
 
-v_dat=[[0.0]*maxit]*n_obs #root. Observese que los indices van de fuera adentro
+v_dat=[[0.0]*maxit for _ in range(n_obs)] #root. Una lista por observable. Observese que los indices van de fuera adentro
 co=[precision()]*L; si=[precision()]*L #inici medidas
 name_evol=None #medidas
 name_obs = ["E_c", "E2", "E4", "M", "F", "SD"]
@@ -82,7 +82,7 @@ def main ():
 
       for it in range(datos.itmax):
           #realizando todo en el update se evita el overhead de traduccion de variables
-          MetropolisUpdateAll(neigh,datos.mesfr)
+          good += MetropolisUpdateAll(neigh,datos.mesfr)
 
           #esta version no tienes Ajustadelta(cons,good) #aunque aun tenemos la variable good 
           Medida ()

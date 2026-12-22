@@ -2,7 +2,6 @@ from configlambda import *
 from mainlambda import \
   phi, \
   datos
-import mainlambda as mainvars
   #good,cons, #PELIGRO, INMUTABLES pointer #PELIGRO, INMUTABLE
 import aleatorio as alea
 from math import exp
@@ -16,13 +15,15 @@ from numba import njit
 
 #punto de entrada al compilador, tiene que pasar todo lo que no sean constantes o tipos que no reconozca
 def MetropolisUpdateAll(neigh,n=1):
-  compiledUpdateAll(neigh,n,phi,datos.Kappa,datos.Lambda, datos.delta, mainvars.good, alea.irr)
+  #devuelve el numero de hits de Metropolis aceptados en los n barridos
+  return compiledUpdateAll(neigh,n,phi,datos.Kappa,datos.Lambda, datos.delta, 0, alea.irr)
 
 @njit
 def compiledUpdateAll(neigh,n,phi, Kappa, Lambda, delta,good, irr  ):
   for _ in range(n):
     for site in range(L*L*L):
-      MetropolisJIT(phi,site,neigh[site],Kappa,Lambda, delta, good, irr)
+      good = MetropolisJIT(phi,site,neigh[site],Kappa,Lambda, delta, good, irr)
+  return good
 
 @njit()
 def MetropolisJIT (phi,j,neigh, Kappa, Lambda, delta,good, irr):             #  algoritmo de Metropolis 
@@ -66,3 +67,4 @@ def MetropolisJIT (phi,j,neigh, Kappa, Lambda, delta,good, irr):             #  
           Accion_old = Accion_new
           good += 1
   phi[j] = uold
+  return good
