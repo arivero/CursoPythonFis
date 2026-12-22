@@ -5,3 +5,7 @@ del curso de [Métodos matemáticos y computacionales en cosmología, astrofísi
 
 Los cuadernos ejecutados cada dia se encuentran en la carpeta *sesiones*
 
+
+## Ejercicio: variable de control de Schwinger-Dyson
+
+[lambdaphi4/schwinger_dyson.md](lambdaphi4/schwinger_dyson.md) combina las medidas E_c, E2 y E4 del programa lambda phi^4 para reducir el error estadístico. El método es estándar; lo propio del repositorio es la identidad en la normalización del código, sus pruebas y las cifras de una ejecución corta. Texto sin revisar.
